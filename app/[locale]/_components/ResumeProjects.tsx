@@ -1,59 +1,39 @@
-import { FiGithub, FiExternalLink } from "react-icons/fi";
+import { Link } from "@/i18n/navigation";
 import { projects } from "@/data/projects";
+import { resumeLabels } from "@/data/resume";
+import { resumeLocale } from "./resumeLocale";
 
-function ResumeProjects() {
+async function ResumeProjects() {
+  const { t } = await resumeLocale();
+  const company = projects.filter((project) => project.listing === "company");
+  const practice = projects.filter((project) => project.listing === "practice");
+
   return (
-    <div className="w-full px-6 sm:px-8 py-8" dir="rtl">
-      <div className="max-w-5xl mx-auto">
-        <h3 className="text-xl font-bold text-foreground mb-6">پروژه‌ها</h3>
-
+    <div className="w-full px-6 py-8 sm:px-8">
+      <div className="mx-auto max-w-5xl">
+        <h3 className="mb-6 text-xl font-bold text-foreground">{t(resumeLabels.projects)}</h3>
         <div className="space-y-6">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="border-r-4 border-primary pr-4 hover:border-secondary transition-colors duration-300"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
-                <div>
-                  <h4 className="text-lg font-bold text-foreground">{project.title.fa}</h4>
-                  <p className="text-xs text-subtle" dir="ltr">{project.title.en}</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm text-muted">{project.year}</span>
-                  <div className="flex gap-2">
-                    {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-subtle hover:text-primary transition-colors" aria-label="GitHub">
-                        <FiGithub className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-subtle hover:text-primary transition-colors" aria-label="Demo">
-                        <FiExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+          {company.map((project) => (
+            <div key={project.id} className="border-s-4 border-primary ps-4">
+              <div className="mb-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h4 className="text-lg font-bold text-foreground">
+                  {project.slug ? (
+                    <Link href={`/work/${project.slug}`} className="hover:text-primary">
+                      {t(project.title)}
+                    </Link>
+                  ) : (
+                    t(project.title)
+                  )}
+                </h4>
+                <span className="text-sm text-muted">{project.year}</span>
               </div>
-
-              <p className="text-sm text-muted leading-relaxed mb-3">{project.tagline.fa}</p>
-
-              <div className="flex flex-wrap gap-2 mb-3">
-                {project.highlights.fa.map((highlight, idx) => (
-                  <span key={idx} className="text-xs px-2 py-1 bg-surface border border-border rounded text-muted">
-                    {highlight}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag, idx) => (
-                  <span key={idx} className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full border border-primary/20">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <p className="text-sm leading-relaxed text-muted">{t(project.tagline)}</p>
             </div>
           ))}
+          <p className="text-sm leading-relaxed text-muted">
+            <span className="font-semibold text-foreground">{t(resumeLabels.practice)}. </span>
+            {practice.map((project) => t(project.title)).join(" · ")}
+          </p>
         </div>
       </div>
     </div>

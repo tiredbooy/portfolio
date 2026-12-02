@@ -3,8 +3,12 @@ import Profile from "@/public/profile.jpg";
 import { MdEmail, MdPhone } from "react-icons/md";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { IoGlobeOutline } from "react-icons/io5";
+import { profile } from "@/data/profile";
+import { resumeLocale } from "./resumeLocale";
 
-function ResumeHeader() {
+async function ResumeHeader() {
+  const { t } = await resumeLocale();
+
   return (
     <div className="w-full px-6 sm:px-8 py-12 border-b border-divider">
       <div className="max-w-5xl mx-auto">
@@ -17,26 +21,24 @@ function ResumeHeader() {
                 src={Profile}
                 fill
                 className="object-cover"
-                alt="مهدی کاظمی"
+                alt={t(profile.name)}
                 priority
               />
             </div>
           </div>
 
           {/* Header Info */}
-          <div className="flex-1 w-full text-center md:text-right" dir="rtl">
-            {/* Name & Title */}
+          <div className="flex-1 w-full text-center md:text-start">
             <div className="mb-8">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 tracking-tight">
-                مهدی کاظمی
+              <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+                {t(profile.name)}
               </h1>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-primary">
-                توسعه‌دهنده فول‌استک
+              <h2 className="text-lg font-semibold text-primary sm:text-xl md:text-2xl">
+                {t(profile.role)}
               </h2>
             </div>
 
-            {/* Contact Information */}
-            <div className="flex flex-col items-center md:items-end gap-3 mb-8">
+            <div className="mb-8 flex flex-col items-center gap-3 md:items-start">
               <a
                 href="mailto:mahdykazemyo1i2@gmail.com"
                 className="flex items-center gap-3 text-muted hover:text-primary transition-colors group"
@@ -59,7 +61,7 @@ function ResumeHeader() {
             </div>
 
             {/* Social Links */}
-            <div className="flex gap-3 justify-center md:justify-end">
+            <div className="flex justify-center gap-3 md:justify-start">
               <a
                 href="https://www.linkedin.com/in/tiredboy/"
                 target="_blank"

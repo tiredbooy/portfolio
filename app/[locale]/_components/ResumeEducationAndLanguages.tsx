@@ -1,34 +1,32 @@
-import { education, languages } from "@/data/resume";
+import { education, languages, resumeLabels } from "@/data/resume";
+import { resumeLocale } from "./resumeLocale";
 
-function ResumeEducationAndLanguages() {
+async function ResumeEducationAndLanguages() {
+  const { t } = await resumeLocale();
+
   return (
-    <div className="w-full px-6 sm:px-8 py-8" dir="rtl">
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-        {/* Education */}
+    <div className="w-full px-6 py-8 sm:px-8">
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
         <div>
-          <h3 className="text-xl font-bold text-foreground mb-6">تحصیلات</h3>
-
+          <h3 className="mb-6 text-xl font-bold text-foreground">{t(resumeLabels.education)}</h3>
           <div className="space-y-6">
-            <div className="border-r-2 border-border pr-4">
-              <h4 className="text-base font-bold text-foreground">{education.diploma.title.fa}</h4>
-              <p className="text-sm text-muted mt-1">{education.diploma.subtitle.fa}</p>
+            <div className="border-s-2 border-border ps-4">
+              <h4 className="text-base font-bold text-foreground">{t(education.diploma.title)}</h4>
+              <p className="mt-1 text-sm text-muted">{t(education.diploma.subtitle)}</p>
             </div>
-
-            <div className="border-r-2 border-primary pr-4">
-              <h4 className="text-base font-bold text-foreground mb-3">{education.selfTaught.title.fa}</h4>
+            <div className="border-s-2 border-primary ps-4">
+              <h4 className="mb-3 text-base font-bold text-foreground">{t(education.selfTaught.title)}</h4>
               <ul className="space-y-2">
-                {education.selfTaught.points.fa.map((point, i) => (
-                  <li key={i} className="text-sm text-muted flex items-start gap-2">
-                    <span className="text-primary mt-1 flex-shrink-0">•</span>
-                    <span>{point}</span>
+                {education.selfTaught.points.en.map((point, index) => (
+                  <li key={point} className="text-sm leading-relaxed text-muted">
+                    {t({ en: point, fa: education.selfTaught.points.fa[index] })}
                   </li>
                 ))}
               </ul>
-
-              <div className="flex flex-wrap gap-2 mt-4">
-                {education.selfTaught.platforms.map((p) => (
-                  <span key={p} className="text-xs px-2 py-1 bg-surface border border-border rounded text-muted">
-                    {p}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {education.selfTaught.platforms.map((platform) => (
+                  <span key={platform} className="rounded border border-border bg-surface px-2 py-1 text-xs text-muted">
+                    {platform}
                   </span>
                 ))}
               </div>
@@ -36,61 +34,18 @@ function ResumeEducationAndLanguages() {
           </div>
         </div>
 
-        {/* Languages */}
         <div>
-          <h3 className="text-xl font-bold text-foreground mb-6">زبان‌ها</h3>
-
+          <h3 className="mb-6 text-xl font-bold text-foreground">{t(resumeLabels.languages)}</h3>
           <div className="space-y-4">
-            {languages.map((lang) => (
-              <div
-                key={lang.name.en}
-                className={`border-r-2 pr-4 ${lang.native ? "border-primary" : "border-border"}`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-base font-bold text-foreground">
-                    {lang.native ? lang.name.fa : lang.name.en}
-                  </h4>
-                  <span
-                    className={`text-xs px-3 py-1 rounded-full font-medium border ${
-                      lang.native
-                        ? "bg-success/10 text-success border-success/20"
-                        : "bg-primary/10 text-primary border-primary/20"
-                    }`}
-                  >
-                    {lang.level.fa}
+            {languages.map((language) => (
+              <div key={language.name.en} className={`border-s-2 ps-4 ${language.native ? "border-primary" : "border-border"}`}>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <h4 className="text-base font-bold text-foreground">{t(language.name)}</h4>
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted">
+                    {t(language.level)}
                   </span>
                 </div>
-
-                {lang.native ? (
-                  <div className="flex gap-1 mt-2">
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="h-2 flex-1 bg-success rounded-full" />
-                    ))}
-                  </div>
-                ) : (
-                  <>
-                    <div className="space-y-2 mt-3">
-                      {lang.skills?.map((s) => (
-                        <div key={s.label.en}>
-                          <div className="flex justify-between text-xs text-muted mb-1">
-                            <span>{s.label.fa}</span>
-                          </div>
-                          <div className="flex gap-1">
-                            {Array.from({ length: s.max }).map((_, i) => (
-                              <div
-                                key={i}
-                                className={`h-2 flex-1 rounded-full ${i < s.score ? "bg-primary" : "bg-border"}`}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    {lang.note && (
-                      <p className="text-xs text-subtle mt-3 leading-relaxed">{lang.note.fa}</p>
-                    )}
-                  </>
-                )}
+                {language.note && <p className="text-xs leading-relaxed text-subtle">{t(language.note)}</p>}
               </div>
             ))}
           </div>

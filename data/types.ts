@@ -66,6 +66,8 @@ export type Experience = {
   company: Localized;
   duration: Localized;
   type: Localized;
+  /** Case study path, without a locale prefix. */
+  href?: string;
   responsibilities: LocalizedList;
   achievements: LocalizedList;
 };

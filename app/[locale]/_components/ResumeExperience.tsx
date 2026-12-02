@@ -1,60 +1,58 @@
-import { experiences } from "@/data/resume";
+import { Link } from "@/i18n/navigation";
+import { experiences, resumeLabels } from "@/data/resume";
+import { resumeLocale } from "./resumeLocale";
 
-function ResumeExperience() {
+async function ResumeExperience() {
+  const { t } = await resumeLocale();
+
   return (
-    <div className="w-full px-6 sm:px-8 py-8" dir="rtl">
-      <div className="max-w-5xl mx-auto">
-        <h3 className="text-xl font-bold text-foreground mb-6">تجربه کاری</h3>
-
+    <div className="w-full px-6 py-8 sm:px-8">
+      <div className="mx-auto max-w-5xl">
+        <h3 className="mb-6 text-xl font-bold text-foreground">{t(resumeLabels.experience)}</h3>
         <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <div key={index} className="relative pr-6 border-r-2 border-border">
-              <div className="absolute right-[-5px] top-1 w-2 h-2 rounded-full bg-primary" />
-
+          {experiences.map((job) => (
+            <div key={job.company.en} className="relative border-s-2 border-border ps-6">
+              <div className="absolute start-[-5px] top-1 h-2 w-2 rounded-full bg-primary" />
               <div className="mb-3">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-1">
-                  <div>
-                    <h4 className="text-lg font-bold text-foreground">{exp.role.fa}</h4>
-                    <p className="text-xs text-subtle" dir="ltr">{exp.role.en}</p>
-                  </div>
-                  <span className="text-sm text-muted">{exp.duration.fa}</span>
+                <div className="mb-1 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <h4 className="text-lg font-bold text-foreground">{t(job.role)}</h4>
+                  <span className="text-sm text-muted">{t(job.duration)}</span>
                 </div>
-
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-medium text-primary">{exp.company.fa}</p>
-                  <span className="text-xs px-2 py-0.5 bg-surface border border-border rounded-full text-subtle">
-                    {exp.type.fa}
+                  {job.href ? (
+                    <Link href={job.href} className="text-sm font-medium text-primary">
+                      {t(job.company)}
+                    </Link>
+                  ) : (
+                    <p className="text-sm font-medium text-primary">{t(job.company)}</p>
+                  )}
+                  <span className="rounded-full border border-border bg-surface px-2 py-0.5 text-xs text-subtle">
+                    {t(job.type)}
                   </span>
+                  {job.href && (
+                    <Link href={job.href} className="text-xs text-text-secondary underline-offset-4 hover:underline">
+                      {t(resumeLabels.caseStudy)}
+                    </Link>
+                  )}
                 </div>
               </div>
-
-              <div className="mb-3">
-                <p className="text-sm font-semibold text-foreground mb-2">مسئولیت‌ها:</p>
-                <ul className="space-y-1.5">
-                  {exp.responsibilities.fa.map((resp, idx) => (
-                    <li key={idx} className="text-sm text-muted flex items-start gap-2">
-                      <span className="text-primary mt-1.5 flex-shrink-0">•</span>
-                      <span className="leading-relaxed">{resp}</span>
-                    </li>
-                  ))}
-                </ul>
+              <p className="mb-2 text-sm font-semibold text-foreground">{t(resumeLabels.did)}</p>
+              <ul className="mb-3 space-y-1.5">
+                {job.responsibilities.en.map((line, index) => (
+                  <li key={line} className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+                    <span className="mt-1.5 text-primary">•</span>
+                    <span>{t({ en: line, fa: job.responsibilities.fa[index] })}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-2 text-sm font-semibold text-foreground">{t(resumeLabels.result)}</p>
+              <div className="flex flex-wrap gap-2">
+                {job.achievements.en.map((achievement, index) => (
+                  <span key={achievement} className="rounded border border-success/20 bg-success/10 px-3 py-1.5 text-xs text-success">
+                    {t({ en: achievement, fa: job.achievements.fa[index] })}
+                  </span>
+                ))}
               </div>
-
-              {exp.achievements.fa.length > 0 && (
-                <div>
-                  <p className="text-sm font-semibold text-foreground mb-2">دستاوردها:</p>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.achievements.fa.map((achievement, idx) => (
-                      <div
-                        key={idx}
-                        className="text-xs px-3 py-1.5 bg-success/10 text-success border border-success/20 rounded"
-                      >
-                        {achievement}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           ))}
         </div>
