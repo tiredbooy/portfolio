@@ -74,6 +74,7 @@ export function portfolioJsonLd() {
         jobTitle: profile.role.en,
         description: profile.tagline.en,
         email: profile.email,
+        telephone: "+989001583000",
         url: SITE,
         knowsLanguage: ["fa", "en"],
         knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Go", "Django", "PostgreSQL", "MySQL"],
