@@ -24,8 +24,8 @@ export const resumeAbout: { paragraphs: Localized[]; badges: Localized[] } = {
       fa: "دو سیستم دیگر ساخت خصوصی برای شرکت‌هاست. mytsapp میز فروشگاه است با حدود ۱۵ ابزار روی یک سرویس Go، از بهمن ۱۴۰۴ در حال استفاده و هنوز ناتمام. میز یک باشگاه اثر انگشت را دم در در کمتر از ۵۰ میلی‌ثانیه چک می‌کند و در ۱۴۰۴ تمام شد. API جنگو را یک هم‌تیمی داشت.",
     },
     {
-      en: "I work from Tehran and take remote work. Spoken English is B1. I read technical English every day.",
-      fa: "از تهران کار می‌کنم و دورکاری می‌گیرم. انگلیسی گفتاری B1 است. انگلیسی فنی را هر روز می‌خوانم.",
+      en: "I code with agentic AI and use it to ship faster, without lowering the quality of the product. I work from Tehran and take remote work. Spoken English is B1. I read technical English every day.",
+      fa: "با AI عامل‌محور کد می‌نویسم و سریع‌تر تحویل می‌دهم، بدون اینکه کیفیت محصول پایین بیاید. از تهران کار می‌کنم و دورکاری می‌گیرم. انگلیسی گفتاری B1 است. انگلیسی فنی را هر روز می‌خوانم.",
     },
   ],
   badges: [

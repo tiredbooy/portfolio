@@ -81,8 +81,8 @@ export const skillGroups: SkillGroup[] = [
     id: "tools",
     title: { en: "Desktop & AI Workflow", fa: "دسکتاپ و جریان کاری AI" },
     blurb: {
-      en: "Electron for the gym desk. Git on every ship. AI tools while building, not as the product.",
-      fa: "Electron برای میز باشگاه. Git روی هر تحویل. ابزار AI هنگام ساختن، نه به‌عنوان محصول.",
+      en: "I code with agentic AI and use it to ship faster, without lowering the quality of the product.",
+      fa: "با AI عامل‌محور کد می‌نویسم و سریع‌تر تحویل می‌دهم، بدون اینکه کیفیت محصول پایین بیاید.",
     },
     icon: Sparkles,
     skills: [

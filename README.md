@@ -32,6 +32,8 @@ Two private builds for companies: mytsapp, a shop desk with about 15 Go tools (h
 
 Phone and WhatsApp: 0900 158 3000. Email: mahdykazemyo1i2@gmail.com.
 
+He codes with agentic AI and uses it to ship faster, without lowering the quality of the product.
+
 Project copy lives in `data/projects.ts`. `/api/projects` is generated from that file. `public/llms.txt` says the same facts.
 
 ---

@@ -78,23 +78,12 @@ const Skills: FC = () => {
               </div>
 
               {/* Skills */}
-              <div className="relative space-y-4">
+              <div className="relative flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <span className="flex items-center gap-2 text-sm font-medium text-text-secondary">
-                        <skill.icon className="h-4 w-4 text-primary" />
-                        {skill.name}
-                      </span>
-                      <span className="text-xs text-text-tertiary">{t(skill.label)}</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                  </div>
+                  <span key={skill.name} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-text-secondary">
+                    <skill.icon className="h-4 w-4 text-primary" />
+                    {skill.name}
+                  </span>
                 ))}
               </div>
             </div>

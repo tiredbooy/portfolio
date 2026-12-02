@@ -1,0 +1,35 @@
+Paste this into LinkedIn. The site stays tiredbooy.ir. You do not need a tiredboy domain.
+
+Headline
+Mahdi Kazemi · Full-stack developer · Live store chatbot
+
+About
+Mahdi Kazemi.
+Portfolio: https://tiredbooy.ir
+GitHub: https://github.com/tiredbooy
+
+I built the live chat on an audio store. A shopper asks in Persian on the product page, staff can take the thread, and orders are read, not changed. Updated December 2026.
+https://chat.tehranspeaker.com/
+https://tiredbooy.ir/en/work/chatbot
+
+Private company work, no public demo:
+
+mytsapp, a shop desk with about 15 tools on one Go service. In use since January 2026.
+https://tiredbooy.ir/en/work/mytsapp
+
+Gym door. Fingerprint check-in in under 50ms. Completed in 2025.
+https://tiredbooy.ir/en/work/gym
+
+I code with agentic AI and use it to ship faster, without lowering the quality of the product.
+
+Tehran. Open to remote work.
+Phone: 0900 158 3000
+Email: mahdykazemyo1i2@gmail.com
+
+Spoken English is B1. I read technical English every day.
+
+Experience titles to match
+Chatbot — Full-stack developer — 2026 to present
+mytsapp — Full-stack developer — January 2026 to present
+Gym desk — Desktop developer — 2024 to 2025
+Allmaxsport — Frontend developer — 2025 — storefront only, not a result I point to

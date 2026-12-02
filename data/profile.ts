@@ -17,6 +17,7 @@ export const profile = {
     { en: "Store chatbot, live", fa: "چت‌بات فروشگاه، زنده" },
     { en: "Shop desks — React and Go", fa: "میز فروشگاه — React و Go" },
     { en: "Frontend — React & Next.js", fa: "فرانت‌اند — React و Next.js" },
+    { en: "Ships faster with agentic AI", fa: "تحویل سریع‌تر با AI عامل‌محور" },
   ] as Localized[],
 
   /** Short, human intro under the title. */
