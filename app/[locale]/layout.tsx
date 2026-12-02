@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import Script from "next/script";
+import AgentBridge from "./_components/AgentBridge";
 import Providers from "./_components/Providers";
 
 // Configure fonts with optimal settings
@@ -29,19 +30,23 @@ export const metadata: Metadata = {
     template: "%s | Mahdi Kazemi",
   },
   description:
-    "Full-stack developer building end to end — React & Next.js on the front, Go, Node.js, PostgreSQL and Redis behind. I ship real products and build alongside AI tools like Claude Code.",
+    "Mahdi Kazemi, full-stack developer in Tehran, open to remote work. Live store chatbot on Node, Socket.IO, and MySQL. mytsapp, the staff desk for that shop, on React, Go, Django, and Postgres. Also live: a fitness storefront, a booking desk, and a guest booking site.",
   keywords: [
     "Mahdi Kazemi",
     "Full-Stack Developer",
-    "Front-End Developer",
-    "Backend Developer",
-    "Go Developer",
+    "Chatbot",
+    "Node.js",
+    "Socket.IO",
+    "Go",
     "Golang",
-    "React Developer",
-    "Next.js Developer",
+    "Django",
+    "React",
+    "Next.js",
+    "TypeScript",
     "PostgreSQL",
+    "MySQL",
+    "MongoDB",
     "Redis",
-    "TypeScript Developer",
     "Portfolio",
   ],
   authors: [{ name: "Mahdi Kazemi" }],
@@ -58,7 +63,7 @@ export const metadata: Metadata = {
     url: "https://tiredbooy.ir",
     title: "Mahdi Kazemi — Full-Stack Developer",
     description:
-      "Full-stack developer shipping real products end to end — React, Next.js, Go, PostgreSQL & Redis.",
+      "Live store chatbot, and mytsapp, the staff desk for that shop. React, Next.js, Node, Go, Django, Postgres, MySQL.",
     siteName: "Mahdi Kazemi Portfolio",
     images: [
       {
@@ -73,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mahdi Kazemi — Full-Stack Developer",
     description:
-      "Full-stack developer shipping real products end to end — React, Next.js, Go, PostgreSQL & Redis.",
+      "Live store chatbot, and mytsapp, the staff desk for that shop. React, Node, Go, Django, Postgres.",
     images: ["/og-image.png"], // Add your Twitter image
     creator: "@tiredboy", // Add your Twitter handle
   },
@@ -95,6 +100,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://tiredbooy.ir",
+    types: {
+      "text/plain": "/llms.txt",
+    },
   },
   category: "technology",
 };
@@ -143,6 +151,7 @@ export default async function RootLayout({
         suppressHydrationWarning
       >
         <Providers>
+          <AgentBridge />
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </Providers>
         <Script

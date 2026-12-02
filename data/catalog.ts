@@ -17,6 +17,7 @@ export type CatalogProject = {
   year: string;
   featured: boolean;
   links: { demo?: string; github?: string };
+  slug?: string;
 };
 
 export function catalogProjects(): CatalogProject[] {
@@ -35,12 +36,14 @@ export function catalogProjects(): CatalogProject[] {
       ...(project.demo ? { demo: project.demo } : {}),
       ...(project.github ? { github: project.github } : {}),
     },
+    ...(project.slug ? { slug: project.slug } : {}),
   }));
 }
 
 export function portfolioJsonLd() {
   const personId = `${SITE}/#person`;
   const works = catalogProjects().map((project) => {
+    const statusLabel = { live: "Live", completed: "Completed", inProgress: "In progress" } as const;
     const work: Record<string, unknown> = {
       "@type": "CreativeWork",
       "@id": `${SITE}/#project-${project.id}`,
@@ -48,12 +51,14 @@ export function portfolioJsonLd() {
       alternateName: project.title.fa,
       description: project.description.en,
       abstract: project.offer.en,
-      keywords: project.stack.join(", "),
+      creativeWorkStatus: statusLabel[project.status],
+      keywords: [...project.stack, ...project.highlights.en].join(", "),
       dateCreated: project.year,
       inLanguage: ["en", "fa"],
       creator: { "@id": personId },
-      url: project.links.demo ?? `${SITE}/#projects`,
+      url: project.slug ? `${SITE}/en/work/${project.slug}` : project.links.demo ?? `${SITE}/#projects`,
     };
+    if (project.slug && project.links.demo) work.sameAs = project.links.demo;
     if (project.links.github) work.sameAs = project.links.github;
     return work;
   });
@@ -67,14 +72,36 @@ export function portfolioJsonLd() {
         name: profile.name.en,
         alternateName: profile.name.fa,
         jobTitle: profile.role.en,
+        description: profile.tagline.en,
         email: profile.email,
         url: SITE,
+        knowsLanguage: ["fa", "en"],
+        knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Go", "Django", "PostgreSQL", "MySQL"],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Tehran",
           addressCountry: "IR",
         },
-        sameAs: [profile.github, profile.linkedin],
+        sameAs: [profile.github, profile.linkedin, `${SITE}/llms.txt`],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: SITE,
+        name: profile.name.en,
+        description: profile.tagline.en,
+        inLanguage: ["en", "fa"],
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE}/#work`,
+        name: "Selected work",
+        itemListElement: works.map((work, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@id": work["@id"] },
+        })),
       },
       ...works,
     ],

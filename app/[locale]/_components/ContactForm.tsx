@@ -1,9 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Send, User, Check, AlertCircle } from "lucide-react";
+import { Send, Check, AlertCircle } from "lucide-react";
 import { FC, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { Button } from "@ui-sdk/react/button";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
+import { Textarea } from "@ui-sdk/react/textarea";
 import { content } from "@/data/content";
 import { useLocalized } from "@/app/[locale]/hooks/useLocalized";
 
@@ -63,37 +67,32 @@ const ContactForm: FC = () => {
           <h3 className="text-xl font-bold text-text-primary">{t(content.contact.formTitle)}</h3>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5" aria-label={t(content.contact.formTitle)}>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.name)}</label>
-              <div className="relative">
-                <User className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-tertiary" />
-                <input name="name" required disabled={isSubmitting} placeholder={t(content.contact.namePlaceholder)} className={`${inputCls} ps-10`} />
-              </div>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.emailLabel)}</label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-tertiary" />
-                <input type="email" name="email" required disabled={isSubmitting} placeholder={t(content.contact.emailPlaceholder)} className={`${inputCls} ps-10`} dir="ltr" />
-              </div>
-            </div>
+            <Field name="name">
+              <FieldLabel className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.name)}</FieldLabel>
+              <Input name="name" required disabled={isSubmitting} autoComplete="name" placeholder={t(content.contact.namePlaceholder)} className={inputCls} />
+            </Field>
+            <Field name="email">
+              <FieldLabel className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.emailLabel)}</FieldLabel>
+              <Input type="email" name="email" required disabled={isSubmitting} autoComplete="email" placeholder={t(content.contact.emailPlaceholder)} className={inputCls} dir="ltr" />
+            </Field>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.subject)}</label>
-            <input name="subject" required disabled={isSubmitting} placeholder={t(content.contact.subjectPlaceholder)} className={inputCls} />
-          </div>
+          <Field name="subject">
+            <FieldLabel className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.subject)}</FieldLabel>
+            <Input name="subject" required disabled={isSubmitting} placeholder={t(content.contact.subjectPlaceholder)} className={inputCls} />
+          </Field>
 
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.message)}</label>
-            <textarea name="message" required maxLength={1000} rows={5} disabled={isSubmitting} placeholder={t(content.contact.messagePlaceholder)} className={`${inputCls} resize-none`} />
-          </div>
+          <Field name="message">
+            <FieldLabel className="mb-1.5 block text-sm font-medium text-text-secondary">{t(content.contact.message)}</FieldLabel>
+            <Textarea name="message" required maxLength={1000} rows={5} disabled={isSubmitting} placeholder={t(content.contact.messagePlaceholder)} className={`${inputCls} resize-none`} />
+          </Field>
 
-          <button
+          <Button
             type="submit"
             disabled={isSubmitting}
+            data-agent-confirm={t(content.contact.send)}
             className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3.5 font-semibold transition-all duration-300 ${
               isSubmitting
                 ? "cursor-not-allowed bg-surface-elevated text-text-tertiary"
@@ -111,16 +110,16 @@ const ContactForm: FC = () => {
                 {t(content.contact.send)}
               </>
             )}
-          </button>
+          </Button>
 
           {status === "success" && (
-            <div className="flex items-center gap-2 rounded-xl bg-success/15 px-4 py-3 text-sm text-success">
+            <div role="status" className="flex items-center gap-2 rounded-xl bg-success/15 px-4 py-3 text-sm text-success">
               <Check className="h-4 w-4 shrink-0" />
               {t(content.contact.success)}
             </div>
           )}
           {status === "error" && (
-            <div className="flex items-center gap-2 rounded-xl bg-error/15 px-4 py-3 text-sm text-error">
+            <div role="status" className="flex items-center gap-2 rounded-xl bg-error/15 px-4 py-3 text-sm text-error">
               <AlertCircle className="h-4 w-4 shrink-0" />
               {t(content.contact.error)}
             </div>

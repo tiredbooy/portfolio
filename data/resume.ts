@@ -8,16 +8,16 @@ import type { Experience, Localized, LocalizedList } from "./types";
 export const resumeAbout: { paragraphs: Localized[]; badges: Localized[] } = {
   paragraphs: [
     {
-      en: "Full-stack developer with 3+ years building modern, user-facing products. I'm strongest on the frontend with React, Next.js and TypeScript, and comfortable across the backend — Go, Node.js, Python/Django — with PostgreSQL, Redis and MongoDB behind them.",
-      fa: "توسعه‌دهنده فول‌استک با بیش از سه سال تجربه در ساخت محصولات مدرن و کاربرمحور. قوی‌ترین نقطه‌ام فرانت‌اند با React، Next.js و TypeScript است و در بک‌اند هم راحتم — Go، .js،  با PostgreSQL، Redis و MongoDB در پشت آن‌ها.",
+      en: "Full-stack developer with 3+ years shipping products people use. Strongest on React, Next.js, and TypeScript. Also shipping Go, Node.js, and Django services, with PostgreSQL, MySQL, MongoDB, and Redis behind them.",
+      fa: "توسعه‌دهنده فول‌استک با بیش از سه سال تحویل محصولی که آدم‌ها استفاده می‌کنند. قوی‌ترین نقطه‌ام React، Next.js و TypeScript است. سرویس Go، Node.js و Django را هم تحویل می‌دهم، با PostgreSQL، MySQL، MongoDB و Redis پشت آن‌ها.",
     },
     {
-      en: "I've shipped a hardware-integrated gym management desktop app, a cabin-rental management system, and a live fitness e-commerce store — and I'm currently building a Go + React operations platform for an audio store with ~15 modular tools.",
-      fa: "اپ دسکتاپ مدیریت باشگاه با یکپارچه‌سازی سخت‌افزار، سیستم مدیریت رزرو کابین و فروشگاه آنلاین تجهیزات ورزشی را منتشر کرده‌ام — و همین حالا یک پلتفرم عملیاتی Go + React با حدود ۱۵ ابزار ماژولار برای یک فروشگاه صوتی می‌سازم.",
+      en: "The record is three builds. Chatbot is live on an audio store: a shopper asks in Persian on the product page, staff can take the thread, and orders are read, not changed. mytsapp is a private desk for that company, still being built: a React and TypeScript app and a Go service with about 15 tools. The gym app is a private desktop for another company: fingerprint check-in at the door, handled in under 50ms. A teammate owned that Django API.",
+      fa: "سابقه سه ساخت است. چت‌بات روی یک فروشگاه صوتی زنده است: خریدار روی صفحه محصول به فارسی می‌پرسد، کارکنان می‌توانند گفتگو را بردارند، و سفارش خوانده می‌شود و تغییر نمی‌کند. mytsapp میز خصوصی همان شرکت است و هنوز ساخته می‌شود: اپ React و TypeScript و سرویس Go با حدود ۱۵ ابزار. اپ باشگاه دسکتاپ خصوصی برای شرکت دیگری است: ورود با اثر انگشت دم در، در کمتر از ۵۰ میلی‌ثانیه. API جنگو را یک هم‌تیمی داشت.",
     },
     {
-      en: "I'm self-taught and pick up new tech fast. I build alongside AI tools like Claude Code every day, and I care about clean, maintainable code and a smooth experience for whoever uses what I make.",
-      fa: "خودآموزم و تکنولوژی‌های جدید را سریع یاد می‌گیرم. هر روز کنار ابزارهای AI مثل Claude Code کار می‌کنم و برایم کد تمیز و قابل‌نگهداری و تجربه روان برای کاربر نهایی مهم است.",
+      en: "Self-taught. I read technical English every day (B1: reading is ahead of speaking). I use AI tools while I build. The thing I hand over is the working product, with the limits written on the card.",
+      fa: "خودآموزم. انگلیسی فنی را هر روز می‌خوانم (B1: خواندن از حرف زدن جلوتر است). هنگام ساختن از ابزار AI استفاده می‌کنم. چیزی که تحویل می‌دهم محصول کارکننده است، با محدودیت‌هایی که روی کارت نوشته شده.",
     },
   ],
   badges: [
@@ -30,7 +30,33 @@ export const resumeAbout: { paragraphs: Localized[]; badges: Localized[] } = {
 export const experiences: Experience[] = [
   {
     role: { en: "Full-Stack Developer", fa: "توسعه‌دهنده فول‌استک" },
-    company: { en: "Tehranspeaker — Operations Platform", fa: "تهران‌اسپیکر — پلتفرم عملیاتی" },
+    company: { en: "Chatbot — store assistant", fa: "چت‌بات — دستیار فروشگاه" },
+    duration: { en: "2026 — Present", fa: "۱۴۰۴ - اکنون" },
+    type: { en: "Remote", fa: "دورکاری" },
+    responsibilities: {
+      en: [
+        "Embedded the chat widget on the live store, including the product page the shopper is on",
+        "Ran conversations in real time with Socket.IO and stored every turn in MySQL",
+        "Routed each question to product facts, a recommendation, technical help, or order and store policy",
+        "Kept order tools read-only: the bot can say where an order is, and cannot change it",
+        "Let staff take a thread, and kept the bot quiet until they hand it back",
+      ],
+      fa: [
+        "ویجت چت را روی فروشگاه زنده گذاشتم، از جمله صفحه کالایی که خریدار روی آن است",
+        "گفتگو را با Socket.IO لحظه‌ای گرداندم و هر نوبت را در MySQL ذخیره کردم",
+        "هر سؤال را به مشخصات کالا، پیشنهاد، راهنمای فنی، یا سفارش و قوانین فروشگاه رساندم",
+        "ابزار سفارش را فقط خواندنی نگه داشتم: ربات جای سفارش را می‌گوید و نمی‌تواند تغییرش دهد",
+        "کارکنان می‌توانند گفتگو را بردارند و ربات تا پس دادن گفتگو ساکت می‌ماند",
+      ],
+    },
+    achievements: {
+      en: ["Live on the store", "Human handoff without losing the thread"],
+      fa: ["زنده روی فروشگاه", "تحویل به انسان بدون گم شدن گفتگو"],
+    },
+  },
+  {
+    role: { en: "Full-Stack Developer", fa: "توسعه‌دهنده فول‌استک" },
+    company: { en: "mytsapp — shop desk", fa: "mytsapp — میز فروشگاه" },
     duration: { en: "2026 — Present", fa: "۱۴۰۴ - اکنون" },
     type: { en: "Remote", fa: "دورکاری" },
     responsibilities: {
@@ -38,18 +64,18 @@ export const experiences: Experience[] = [
         "Building a Go (Gin) backend that mounts ~15 independent tools behind a single token-auth boundary",
         "Developing the React + Vite + TypeScript dashboard with TanStack Query and live SSE notifications",
         "Designing the in-store Audio Lab on the Web Audio API — EQ, spatial effects, test signals, device detection",
-        "Working with MongoDB + GridFS and a PostgreSQL catalog, with cost-aware AI caching",
+        "Connecting the desk to the Django API and Postgres records for catalog, sales, and stock",
       ],
       fa: [
         "ساخت بک‌اند Go (Gin) که حدود ۱۵ ابزار مستقل را پشت یک لایه احراز توکنی سوار می‌کند",
         "توسعه داشبورد React + Vite + TypeScript با TanStack Query و اعلان‌های زنده SSE",
         "طراحی آزمایشگاه صدای درون‌فروشگاهی روی Web Audio API — اکولایزر، افکت فضایی، سیگنال تست، تشخیص دستگاه",
-        "کار با MongoDB + GridFS و کاتالوگ PostgreSQL، با کش هوشمند و کم‌هزینه AI",
+        "وصل کردن میز به API جنگو و رکوردهای Postgres برای کاتالوگ، فروش و موجودی",
       ],
     },
     achievements: {
-      en: ["~15 modular tools in one binary", "Built end to end, frontend + backend"],
-      fa: ["حدود ۱۵ ابزار ماژولار در یک باینری", "ساخت کامل، فرانت‌اند + بک‌اند"],
+      en: ["About 15 tools on the Go service", "Desk in use, still in progress"],
+      fa: ["حدود ۱۵ ابزار روی سرویس Go", "میز در حال استفاده، هنوز ناتمام"],
     },
   },
   {

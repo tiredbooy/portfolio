@@ -24,7 +24,15 @@ You can view the live site here: **https://tiredbooy.ir/**
 
 ## About
 
-This repository contains the code for my portfolio website, where I showcase projects, skills, contact information, and more. It’s built with Next.js and styled using modern CSS solutions.
+Portfolio of Mahdi Kazemi, a full-stack developer in Tehran, open to remote work.
+
+He built the live chat on an audio store. Shoppers ask in Persian on the product page. Staff can take the thread. Orders are read, not changed. Live: https://chat.tehranspeaker.com/ — case study: https://tiredbooy.ir/en/work/chatbot
+
+Two private builds for companies: mytsapp, a shop desk with about 15 Go tools (https://tiredbooy.ir/en/work/mytsapp), and a gym door that handles a fingerprint in under 50ms (https://tiredbooy.ir/en/work/gym).
+
+Phone and WhatsApp: 0900 158 3000. Email: mahdykazemyo1i2@gmail.com.
+
+Project copy lives in `data/projects.ts`. `/api/projects` is generated from that file. `public/llms.txt` says the same facts.
 
 ---
 
@@ -37,23 +45,19 @@ Check out the deployed version:
 
 ## Tech Stack
 
-- **Next.js** — React framework for SSR/SSG  
-- **React**  
-- **CSS / PostCSS / Tailwind (or your chosen CSS solution)**  
-- **i18n / Localization (if used)**  
-- Other utilities / libraries as needed  
+- **Next.js** and **React**
+- **Tailwind CSS**
+- English and Persian copy on every user-facing string
 
 ---
 
 ## Features
 
-- Responsive design (desktop, tablet, mobile)  
-- Internationalization / localization support  
-- Smooth scroll / animations  
-- Project showcase section  
-- Contact form or contact links  
-- Dark / light mode (if implemented)  
-- SEO meta tags  
+- English and Persian
+- Project cards with a live, completed, or in-progress state
+- Contact links
+- Dark and light mode
+- `public/llms.txt` for agents that need the same facts as the site
 
 ---
 

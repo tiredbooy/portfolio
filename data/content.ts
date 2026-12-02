@@ -24,8 +24,8 @@ export const content = {
     eyebrow: { en: "What I work with", fa: "ابزارهای کاری من" } as Localized,
     title: { en: "Skills & Stack", fa: "مهارت‌ها و تکنولوژی‌ها" } as Localized,
     subtitle: {
-      en: "Full-stack, end to end — front-of-house React all the way down to Go services, databases, and infra.",
-      fa: "فول‌استک از سر تا ته — از React در جلو تا سرویس‌های Go، دیتابیس و زیرساخت.",
+      en: "React and Next.js on the screen. Go and Node for the services. Postgres, MySQL, MongoDB, and Redis for the data.",
+      fa: "React و Next.js روی صفحه. Go و Node برای سرویس. Postgres و MySQL و MongoDB و Redis برای داده.",
     } as Localized,
   },
 
@@ -33,8 +33,8 @@ export const content = {
     eyebrow: { en: "Selected work", fa: "نمونه‌کارهای منتخب" } as Localized,
     title: { en: "Work a client can run", fa: "کاری که مشتری با آن کار می‌کند" } as Localized,
     subtitle: {
-      en: "Stores, a gym desk, and booking sites. Live where it says live, with the stack named on the card.",
-      fa: "فروشگاه، میز باشگاه و سایت رزرو. هر جا نوشته زنده، واقعاً بالاست و تکنولوژی روی همان کارت است.",
+      en: "A live store chatbot. Two private builds for companies: a shop desk and a gym door. Practice builds are marked.",
+      fa: "یک چت‌بات زنده فروشگاهی. دو ساخت خصوصی برای شرکت‌ها: میز فروشگاه و در باشگاه. تمرین‌ها مشخص شده‌اند.",
     } as Localized,
     featured: { en: "Featured", fa: "ویژه" } as Localized,
     keyFeatures: { en: "Highlights", fa: "نکات کلیدی" } as Localized,
@@ -44,11 +44,24 @@ export const content = {
     viewCode: { en: "Code", fa: "کد" } as Localized,
     viewDemo: { en: "Demo", fa: "دمو" } as Localized,
     explore: { en: "View details", fa: "جزئیات" } as Localized,
+    filterLabel: { en: "Work categories", fa: "دسته نمونه‌کار" } as Localized,
+    close: { en: "Close", fa: "بستن" } as Localized,
     ctaQuestion: {
       en: "Want this for your own customers? Say what they need to do.",
       fa: "همین را برای مشتری خودت می‌خواهی؟ بگو باید چه کار کند.",
     } as Localized,
     ctaButton: { en: "Start a project", fa: "شروع پروژه" } as Localized,
+    caseStudy: { en: "Case study", fa: "شرح کار" } as Localized,
+    practice: { en: "Practice", fa: "تمرین" } as Localized,
+    privateWork: { en: "Private", fa: "خصوصی" } as Localized,
+  },
+
+  work: {
+    back: { en: "All work", fa: "همه کارها" } as Localized,
+    who: { en: "Who uses it", fa: "چه کسی استفاده می‌کند" } as Localized,
+    built: { en: "What I built", fa: "چه ساختم" } as Localized,
+    decision: { en: "Decision", fa: "تصمیم" } as Localized,
+    ask: { en: "Ask about it", fa: "درباره این بپرس" } as Localized,
   },
 
   status: {
@@ -61,8 +74,8 @@ export const content = {
     eyebrow: { en: "Get in touch", fa: "در تماس باشیم" } as Localized,
     title: { en: "Let's build something", fa: "بیا چیزی بسازیم" } as Localized,
     subtitle: {
-      en: "Have a project, a role, or just a question? Drop me a line — I read everything and reply fast.",
-      fa: "پروژه، موقعیت شغلی یا حتی یک سوال داری؟ پیام بده — همه را می‌خوانم و سریع جواب می‌دهم.",
+      en: "Send the work: who uses it, what they need to do, and which system it must talk to. I reply within a day.",
+      fa: "کار را بفرست: چه کسی استفاده می‌کند، چه کاری باید بکند، و به کدام سیستم باید وصل شود. ظرف یک روز جواب می‌دهم.",
     } as Localized,
     connect: { en: "Find me online", fa: "آنلاین پیدایم کن" } as Localized,
     formTitle: { en: "Send a message", fa: "ارسال پیام" } as Localized,
@@ -85,5 +98,6 @@ export const content = {
       en: "Built with Next.js, Tailwind & a lot of coffee.",
       fa: "ساخته‌شده با Next.js، Tailwind و کلی قهوه.",
     } as Localized,
+    forAgents: { en: "Facts for assistants", fa: "واقعیت‌ها برای دستیارها" } as Localized,
   },
 };

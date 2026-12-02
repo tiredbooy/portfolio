@@ -34,8 +34,16 @@ export type ProjectCategory =
   | "ecommerce"
   | "foodBeverage";
 
+/** Company work is the record. Practice builds are exercises. */
+export type ProjectListing = "company" | "practice";
+
 export type Project = {
   id: string;
+  /** Citable page at /work/[slug]. Company work only. */
+  slug?: string;
+  listing: ProjectListing;
+  /** Built for a company. No public demo or screenshots. */
+  privateCompany?: boolean;
   title: Localized;
   tagline: Localized;
   description: Localized;

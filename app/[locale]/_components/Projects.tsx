@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Code2, ExternalLink, Github, Sparkles, X } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { Button } from "@ui-sdk/react/button";
+import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { projects, projectCategories } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { content } from "@/data/content";
@@ -55,10 +58,13 @@ export default function Projects() {
   const [filter, setFilter] = useState<string>("all");
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const filtered = useMemo(
-    () => (filter === "all" ? projects : projects.filter((p) => p.category === filter)),
-    [filter]
-  );
+  const filtered = useMemo(() => {
+    if (filter === "all") return projects;
+    if (filter === "company" || filter === "practice") {
+      return projects.filter((project) => project.listing === filter);
+    }
+    return projects.filter((project) => project.category === filter);
+  }, [filter]);
 
   return (
     <section id="projects" className="relative px-5 py-24 md:px-8">
@@ -84,11 +90,21 @@ export default function Projects() {
         </motion.div>
 
         {/* Filter */}
-        <div className="mb-10 flex flex-wrap justify-center gap-2">
+        <ToggleGroup
+          multiple={false}
+          deselectable={false}
+          value={[filter]}
+          onValueChange={(value) => {
+            const next = value[0];
+            if (next) setFilter(next);
+          }}
+          aria-label={t(content.projects.filterLabel)}
+          className="mb-10 flex flex-wrap justify-center gap-2"
+        >
           {projectCategories.map((cat) => (
-            <button
+            <Toggle
               key={cat.id}
-              onClick={() => setFilter(cat.id)}
+              value={cat.id}
               className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
                 filter === cat.id
                   ? "bg-gradient-to-r from-primary to-secondary text-text-inverse shadow-glow"
@@ -96,9 +112,9 @@ export default function Projects() {
               }`}
             >
               {t(cat.label)}
-            </button>
+            </Toggle>
           ))}
-        </div>
+        </ToggleGroup>
 
         {/* Grid */}
         <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,7 +141,17 @@ export default function Projects() {
                       </span>
                     )}
                   </div>
-                  <div className="absolute right-3 top-3">
+                  <div className="absolute end-3 top-3 flex gap-2">
+                    {project.listing === "practice" && (
+                      <span className="rounded-full bg-background/80 px-2.5 py-1 text-xs font-semibold text-text-secondary">
+                        {t(content.projects.practice)}
+                      </span>
+                    )}
+                    {project.privateCompany && (
+                      <span className="rounded-full bg-background/80 px-2.5 py-1 text-xs font-semibold text-text-secondary">
+                        {t(content.projects.privateWork)}
+                      </span>
+                    )}
                     <StatusBadge status={project.status} />
                   </div>
                 </div>
@@ -133,44 +159,51 @@ export default function Projects() {
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-5">
                   <div className="mb-1 flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-text-primary transition-colors group-hover:text-primary">
-                      {t(project.title)}
+                    <h3 className="text-lg font-bold text-text-primary">
+                      {project.slug ? (
+                        <Link
+                          href={`/work/${project.slug}`}
+                          onClick={(event) => event.stopPropagation()}
+                          className="inline-flex min-h-11 items-center transition-colors hover:text-primary"
+                        >
+                          {t(project.title)}
+                        </Link>
+                      ) : (
+                        t(project.title)
+                      )}
                     </h3>
                     <span className="text-xs text-text-tertiary">{project.year}</span>
                   </div>
-                  <p className="mb-4 line-clamp-2 text-sm text-text-tertiary">{t(project.tagline)}</p>
-
-                  <div className="mt-auto flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-surface-elevated px-2.5 py-0.5 text-xs text-text-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tags.length > 4 && (
-                      <span className="rounded-full bg-surface-elevated px-2.5 py-0.5 text-xs text-accent">
-                        +{project.tags.length - 4}
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-sm leading-relaxed text-text-secondary">{t(project.tagline)}</p>
 
                   <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-                    <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
+                    <Button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      aria-label={`${t(project.title)}. ${t(content.projects.explore)}`}
+                      className="flex items-center gap-1.5 text-sm font-medium text-primary"
+                    >
                       {t(content.projects.explore)}
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                    </Button>
                     <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="Source" className="text-text-tertiary transition-colors hover:text-text-primary">
+                        <Button
+                          render={<a href={project.github} target="_blank" rel="noopener noreferrer" />}
+                          aria-label={`${t(project.title)}. ${t(content.projects.sourceCode)}`}
+                          className="text-text-tertiary transition-colors hover:text-text-primary"
+                        >
                           <Github className="h-4 w-4" />
-                        </a>
+                        </Button>
                       )}
                       {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="Demo" className="text-text-tertiary transition-colors hover:text-accent">
+                        <Button
+                          render={<a href={project.demo} target="_blank" rel="noopener noreferrer" />}
+                          aria-label={`${t(project.title)}. ${t(content.projects.liveDemo)}`}
+                          className="text-text-tertiary transition-colors hover:text-accent"
+                        >
                           <ExternalLink className="h-4 w-4" />
-                        </a>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -207,6 +240,7 @@ export default function Projects() {
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
             className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md"
+            role="presentation"
             dir={isRtl ? "rtl" : "ltr"}
           >
             <motion.div
@@ -214,11 +248,14 @@ export default function Projects() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-dialog-title"
               className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl glass"
             >
               <button
                 onClick={() => setSelected(null)}
-                aria-label="Close"
+                aria-label={t(content.projects.close)}
                 className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass text-text-secondary transition-colors hover:text-error"
               >
                 <X className="h-4 w-4" />
@@ -229,7 +266,7 @@ export default function Projects() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
                   <div>
-                    <h3 className="text-2xl font-bold text-text-primary">{t(selected.title)}</h3>
+                    <h3 id="project-dialog-title" className="text-2xl font-bold text-text-primary">{t(selected.title)}</h3>
                     <p className="text-sm text-text-secondary">{t(selected.tagline)}</p>
                   </div>
                   <StatusBadge status={selected.status} />

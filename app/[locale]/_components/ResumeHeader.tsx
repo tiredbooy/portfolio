@@ -48,11 +48,11 @@ function ResumeHeader() {
               </a>
 
               <a
-                href="tel:+989393591452"
+                href="tel:+989001583000"
                 className="flex items-center gap-3 text-muted hover:text-primary transition-colors group"
               >
                 <span className="text-sm sm:text-base" dir="ltr">
-                  +98 939 3591 452
+                  0900 158 3000
                 </span>
                 <MdPhone className="w-5 h-5 sm:w-6 sm:h-6 text-primary group-hover:scale-110 transition-transform" />
               </a>

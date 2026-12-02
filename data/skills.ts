@@ -34,8 +34,8 @@ export const skillGroups: SkillGroup[] = [
     id: "frontend",
     title: { en: "Frontend", fa: "فرانت‌اند" },
     blurb: {
-      en: "Interfaces that feel fast and look sharp.",
-      fa: "رابط‌هایی که سریع‌اند و تمیز به نظر می‌رسند.",
+      en: "The live chatbot, the private shop desk, and the gym door.",
+      fa: "چت‌بات زنده، میز خصوصی فروشگاه، و در باشگاه.",
     },
     icon: Layout,
     skills: [
@@ -52,8 +52,8 @@ export const skillGroups: SkillGroup[] = [
     id: "backend",
     title: { en: "Backend", fa: "بک‌اند" },
     blurb: {
-      en: "APIs and services built to stay up.",
-      fa: "سرویس‌ها و APIهایی که پایدار می‌مانند.",
+      en: "Go for the mytsapp tools. Node and Express for the live chatbot.",
+      fa: "Go برای ابزارهای mytsapp. Node و Express برای چت‌بات زنده.",
     },
     icon: Server,
     skills: [
@@ -65,8 +65,8 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     title: { en: "Databases & Infra", fa: "دیتابیس و زیرساخت" },
     blurb: {
-      en: "Where the data lives and how it ships.",
-      fa: "جایی که داده زندگی می‌کند و چطور منتشر می‌شود.",
+      en: "Postgres on mytsapp. MySQL on Chatbot. MongoDB for media. Redis for cache.",
+      fa: "Postgres در mytsapp. MySQL در چت‌بات. MongoDB برای مدیا. Redis برای کش.",
     },
     icon: Database,
     skills: [
@@ -81,8 +81,8 @@ export const skillGroups: SkillGroup[] = [
     id: "tools",
     title: { en: "Desktop & AI Workflow", fa: "دسکتاپ و جریان کاری AI" },
     blurb: {
-      en: "Cross-platform apps and AI-assisted building.",
-      fa: "اپ‌های چندسکویی و توسعه با کمک هوش مصنوعی.",
+      en: "Electron for the gym desk. Git on every ship. AI tools while building, not as the product.",
+      fa: "Electron برای میز باشگاه. Git روی هر تحویل. ابزار AI هنگام ساختن، نه به‌عنوان محصول.",
     },
     icon: Sparkles,
     skills: [
@@ -103,5 +103,5 @@ export const featuredStack = [
   "PostgreSQL",
   "Redis",
   "Docker",
-  "Claude Code",
+  "Node.js",
 ];
