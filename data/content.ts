@@ -31,10 +31,10 @@ export const content = {
 
   projects: {
     eyebrow: { en: "Selected work", fa: "نمونه‌کارهای منتخب" } as Localized,
-    title: { en: "Things I've built", fa: "چیزهایی که ساخته‌ام" } as Localized,
+    title: { en: "Work a client can run", fa: "کاری که مشتری با آن کار می‌کند" } as Localized,
     subtitle: {
-      en: "A mix of full-stack platforms, web apps, and desktop software — most of them live and in real use.",
-      fa: "ترکیبی از پلتفرم‌های فول‌استک، وب‌اپ‌ها و نرم‌افزار دسکتاپ — بیشترشان زنده و در حال استفاده.",
+      en: "Stores, a gym desk, and booking sites. Live where it says live, with the stack named on the card.",
+      fa: "فروشگاه، میز باشگاه و سایت رزرو. هر جا نوشته زنده، واقعاً بالاست و تکنولوژی روی همان کارت است.",
     } as Localized,
     featured: { en: "Featured", fa: "ویژه" } as Localized,
     keyFeatures: { en: "Highlights", fa: "نکات کلیدی" } as Localized,
@@ -45,10 +45,10 @@ export const content = {
     viewDemo: { en: "Demo", fa: "دمو" } as Localized,
     explore: { en: "View details", fa: "جزئیات" } as Localized,
     ctaQuestion: {
-      en: "Got something in mind? Let's see if I can help.",
-      fa: "ایده‌ای داری؟ ببینیم می‌توانم کمک کنم.",
+      en: "Want this for your own customers? Say what they need to do.",
+      fa: "همین را برای مشتری خودت می‌خواهی؟ بگو باید چه کار کند.",
     } as Localized,
-    ctaButton: { en: "Start a conversation", fa: "شروع گفتگو" } as Localized,
+    ctaButton: { en: "Start a project", fa: "شروع پروژه" } as Localized,
   },
 
   status: {
