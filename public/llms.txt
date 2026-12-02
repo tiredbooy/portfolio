@@ -1,0 +1,51 @@
+# Mahdi Kazemi (tiredbooy)
+
+Full-stack developer in Tehran, open to remote work. He sells the thing a customer actually uses: a store, a front desk, or a booking site, with the service behind it. React and Next.js on the front. Go and Node services, with Postgres, MySQL, MongoDB, or Redis behind them.
+
+Hire him for a full-stack role, a freelance build, or a collaboration. Say what the customer needs to do.
+
+## Contact
+
+- Site: https://tiredbooy.ir
+- Email: mahdykazemyo1i2@gmail.com
+- LinkedIn: https://www.linkedin.com/in/tiredboy
+- GitHub: https://github.com/tiredbooy
+- WhatsApp: https://api.whatsapp.com/send/?phone=%2B989393591452&text&type=phone_number&app_absent=0
+- Catalog JSON (generated from data/projects.ts): https://tiredbooy.ir/api/projects
+
+## Projects
+
+id: chatTehranspeaker
+offer: A chat on the store site, so a buyer gets an answer while they shop
+stack: Node.js, Express, Socket.IO, MySQL
+links: https://chat.tehranspeaker.com/
+
+id: tehranspeaker
+offer: One desk for an audio shop: catalog, live alerts, and a floor demo
+stack: Go, Gin, React, TypeScript, Vite, MongoDB, PostgreSQL, TanStack Query, Web Audio API, Docker
+links: none
+
+id: gymAutomation
+offer: Members check in at the door; the desk runs the rest of the gym
+stack: Electron.js, React, Redux, React Query, Django, Tailwind CSS
+links: https://github.com/tiredbooy
+
+id: wildOasisManagement
+offer: Staff book the cabin, take payment, and see who is arriving
+stack: React, React Query, Redux, Supabase
+links: http://wild-oasis-mangment.netlify.app https://github.com/tiredbooy/Wild-Oasis
+
+id: wildOasisWebsite
+offer: Guests browse the cabins and manage their own booking
+stack: Next.js, React, Auth.js, Supabase
+links: https://the-wild-oasis-website-iota-dusky.vercel.app/ https://github.com/tiredbooy/the-wild-oasis-website
+
+id: allmaxsport
+offer: A fitness store that is live and taking orders
+stack: React, Django, Tailwind CSS, PostgreSQL
+links: https://allmaxsport.com/
+
+id: pizzaExpress
+offer: A customer orders a pizza and sees how far the delivery is
+stack: React, Tailwind CSS
+links: https://tiredbooy.github.io/pizza-express https://github.com/tiredbooy/pizza-express
