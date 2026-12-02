@@ -16,6 +16,40 @@ export const projectCategories: { id: "all" | ProjectCategory; label: { en: stri
 
 export const projects: Project[] = [
   {
+    id: "chatTehranspeaker",
+    title: { en: "Tehran Speaker Chat", fa: "چت تهران‌اسپیکر" },
+    tagline: {
+      en: "A chat on the store site, so a buyer gets an answer while they shop",
+      fa: "چت روی سایت فروشگاه، تا خریدار همان‌جا جواب بگیرد",
+    },
+    description: {
+      en: "A store owner gets a chat on the Tehran Speaker site. The widget sits on the page, conversations move in real time, and staff can step in and answer the buyer. Built with Node, Express, Socket.IO, and MySQL. Live at chat.tehranspeaker.com.",
+      fa: "صاحب فروشگاه روی سایت تهران‌اسپیکر یک چت دارد. ویجت روی صفحه می‌نشیند، گفتگو لحظه‌ای پیش می‌رود و کارکنان می‌توانند وارد شوند و به خریدار جواب بدهند. ساخته‌شده با Node، Express، Socket.IO و MySQL. زنده روی chat.tehranspeaker.com.",
+    },
+    image: null,
+    accent: "from-sky-500 via-indigo-500 to-violet-600",
+    category: "fullstack",
+    status: "live",
+    year: "2026",
+    featured: true,
+    highlights: {
+      en: [
+        "Chat widget on the site",
+        "Real-time conversations over Socket.IO",
+        "Staff can answer the buyer",
+        "Conversations stored in MySQL",
+      ],
+      fa: [
+        "ویجت چت روی سایت",
+        "گفتگوی لحظه‌ای با Socket.IO",
+        "پاسخ کارکنان به خریدار",
+        "ذخیره گفتگوها در MySQL",
+      ],
+    },
+    tags: ["Node.js", "Express", "Socket.IO", "MySQL"],
+    demo: "https://chat.tehranspeaker.com/",
+  },
+  {
     id: "tehranspeaker",
     title: { en: "Tehranspeaker Dashboard", fa: "داشبورد تهران‌اسپیکر" },
     tagline: {
