@@ -28,7 +28,6 @@ export const profile = {
   /** A couple of quick stats for the hero / about. */
   stats: [
     { value: "3+", label: { en: "Years building", fa: "سال تجربه" } },
-    { value: "6+", label: { en: "Shipped projects", fa: "پروژه منتشرشده" } },
     { value: "∞", label: { en: "Things still learning", fa: "چیزها برای یادگیری" } },
   ] as { value: string; label: Localized }[],
 

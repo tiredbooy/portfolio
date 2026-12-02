@@ -160,7 +160,7 @@ export default function Hero() {
           </div>
 
           {/* Stats */}
-          <div className="hero-reveal mt-10 grid max-w-md grid-cols-3 gap-4 lg:mx-0 mx-auto">
+          <div className="hero-reveal mt-10 grid max-w-sm grid-cols-2 gap-4 lg:mx-0 mx-auto">
             {profile.stats.map((s) => (
               <div key={s.value} className="text-center lg:text-start">
                 <div className="text-2xl font-bold text-text-primary lg:text-3xl">{s.value}</div>
